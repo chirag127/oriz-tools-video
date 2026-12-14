@@ -1,0 +1,5 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../node_modules/@chirag127/oriz-shell/dist';
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; background: var(--background); color: var(--foreground); }

@@ -1,0 +1,15 @@
+# Settings for this site only.
+allowBuilds:
+  esbuild: true
+  "@tailwindcss/oxide": true
+minimumReleaseAgeExclude:
+  - "@types/node@26.6.11"
+  - lucide-react@1.90.0
+  - react@19.3.1
+  - react-dom@19.3.1
+  - tailwindcss@4.3.5
+  - "@tailwindcss/vite@4.3.5"
+  - vitest@5.1.2
+  - vite@8.4.2
+  - "@vitejs/plugin-react@6.3.1"
+  - "@ffmpeg/ffmpeg@0.12.15"
