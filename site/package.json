@@ -15,8 +15,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@chirag127/oriz-design": "file:../../../../oriz-kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "file:../../../../oriz-kit/packages/oriz-shell",
+    "@chirag127/oriz-design": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@ffmpeg/ffmpeg": "0.12.15",
     "@ffmpeg/util": "0.12.2",
     "lucide-react": "1.90.0",
