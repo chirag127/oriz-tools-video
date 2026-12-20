@@ -2,6 +2,7 @@
 // Each shell holds real text for search engines. React replaces it on load.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { shellClasses, themeInitScript } from '@chirag127/oriz-shell/react';
 import { BASE, ORIGIN, TOOLS, toolPath } from '../src/registry.ts';
 import type { ToolMeta } from '../src/registry.ts';
 
@@ -34,11 +35,11 @@ function page(opts: {
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+    <script>${themeInitScript}</script>
 ${ld}
   </head>
-  <body>
-    <div id="root" data-tool="${esc(opts.tool)}">
+  <body class="${shellClasses.frame.body}">
+    <div id="root" class="flex flex-1 flex-col" data-tool="${esc(opts.tool)}">
 ${opts.body}
     </div>
     <script type="module" src="/src/main.tsx"></script>
