@@ -1,8 +1,27 @@
 # AGENTS.md (oriz-tools-video)
 
-Video tools for oriz.in at `/tools/video/<tool>/`. Vite + React site in `site/`. All work runs in the browser (ffmpeg.wasm, MediaRecorder).
+## Commands
 
-- Pure logic lives in `site/src/lib/` and is unit tested. Keep UI thin.
-- Tool copy (title, steps, FAQ) lives only in `site/src/registry.ts`. `pnpm gen` writes the static HTML shells from it.
-- Commands (from `site/`): `pnpm install`, `pnpm test`, `pnpm typecheck`, `pnpm build`.
-- Free only. No servers. ffmpeg core loads from jsDelivr.
+Run in `site`; commands come from `site/package.json`.
+
+- Install: `pnpm install`.
+- dev: `pnpm run dev`.
+- build: `pnpm run build`.
+- typecheck: `pnpm run typecheck`.
+- test: `pnpm run test`.
+- preview: `pnpm run preview`.
+
+## Ownership
+
+- This scope is `subs/oriz-tools/subs/oriz-tools-video` inside the ORIZ family.
+- Repository knowledge: [okf/index.md](./okf/index.md).
+- Family instructions: [oriz-site AGENTS.md](../../../../AGENTS.md).
+- Workspace standards: [C:/ws/AGENTS.md](../../../../../../../../AGENTS.md).
+- Parent bundle: [okf/index.md](../../okf/index.md).
+- Put implementation details and review lessons in the owning repository bundle. Work in the child first, then update parent Git pointers bottom-up.
+
+## Rules
+
+- Keep pure logic in site/src/lib and UI thin. Do not upload files when the page promises on-device processing.
+- Use the existing tool registry and generation scripts; do not hand-maintain duplicate page metadata.
+- Keep credentials out of tracked files. Preserve existing child work. Do not create CLAUDE.md or log.md.
