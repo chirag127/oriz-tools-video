@@ -13,33 +13,51 @@ export type JobState =
 export function useJob() {
   const [state, setState] = useState<JobState>({ status: 'idle' });
   const urlRef = useRef<string | null>(null);
+  const activeRef = useRef<AbortController | null>(null);
 
   const revoke = () => {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     urlRef.current = null;
   };
-  useEffect(() => revoke, []);
+  const invalidate = () => {
+    if (activeRef.current) {
+      activeRef.current.abort();
+      activeRef.current = null;
+      cancelFfmpeg();
+    }
+    revoke();
+  };
+  useEffect(() => invalidate, []);
 
   const run = useCallback(async (file: File, build: JobBuilder) => {
-    revoke();
+    invalidate();
+    const active = new AbortController();
+    activeRef.current = active;
     setState({ status: 'loading' });
     try {
-      const result = await runJob(file, build, progress => setState({ status: 'running', progress }));
+      const result = await runJob(file, build, progress => {
+        if (activeRef.current === active) setState({ status: 'running', progress });
+      }, active.signal);
+      if (activeRef.current !== active) return;
       const url = URL.createObjectURL(result.blob);
       urlRef.current = url;
       setState({ status: 'done', result, url });
     } catch (e) {
-      setState({ status: 'error', message: e instanceof Error ? e.message : String(e) });
+      if (activeRef.current === active) {
+        setState({ status: 'error', message: e instanceof Error ? e.message : String(e) });
+      }
+    } finally {
+      if (activeRef.current === active) activeRef.current = null;
     }
   }, []);
 
   const cancel = useCallback(() => {
-    cancelFfmpeg();
+    invalidate();
     setState({ status: 'idle' });
   }, []);
 
   const reset = useCallback(() => {
-    revoke();
+    invalidate();
     setState({ status: 'idle' });
   }, []);
 

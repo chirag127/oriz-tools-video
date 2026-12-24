@@ -19,7 +19,7 @@ const Page = pages[el.dataset.tool ?? ''] ?? Hub;
 el.textContent = '';
 createRoot(el).render(
   <StrictMode>
-    <Suspense fallback={<p className="p-8">Loading...</p>}>
+    <Suspense fallback={<p role="status" className="p-8 text-sm text-muted-foreground">Loading…</p>}>
       <Page />
     </Suspense>
   </StrictMode>,

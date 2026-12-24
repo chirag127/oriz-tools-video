@@ -25,7 +25,7 @@ export function JobOutput({ state, originalBytes, kind, onCancel }: Props) {
     const pct = Math.round(state.progress * 100);
     return (
       <div className="space-y-3" role="status">
-        <p className="text-sm">Working: {pct}%</p>
+        <p className="text-sm tabular-nums">Working: {pct}%</p>
         <Progress value={pct} aria-label="Progress" />
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
@@ -37,7 +37,7 @@ export function JobOutput({ state, originalBytes, kind, onCancel }: Props) {
     return (
       <p
         role="alert"
-        className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+        className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm leading-relaxed text-destructive [overflow-wrap:anywhere]"
       >
         {state.message}
       </p>
@@ -46,9 +46,9 @@ export function JobOutput({ state, originalBytes, kind, onCancel }: Props) {
   return (
     <div className="space-y-3">
       {kind === 'video' && <video src={url} controls className="max-h-80 w-full rounded-md bg-black" />}
-      {kind === 'audio' && <audio src={url} controls className="w-full" />}
-      {kind === 'image' && <img src={url} alt="Result" className="max-h-80 rounded-md border" />}
-      <p className="text-sm text-muted-foreground">
+      {kind === 'audio' && <audio src={url} controls className="w-full min-w-0 max-w-full" />}
+      {kind === 'image' && <img src={url} alt="Result" className="h-auto max-h-80 max-w-full rounded-md border object-contain" />}
+      <p className="text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
         {result.name}: {formatBytes(result.blob.size)}
         {originalBytes ? ` (was ${formatBytes(originalBytes)})` : ''}
       </p>

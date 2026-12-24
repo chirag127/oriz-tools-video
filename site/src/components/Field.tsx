@@ -12,8 +12,8 @@ export function Field({
   hint?: string;
 }) {
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium">
+    <div className="min-w-0 space-y-1.5">
+      <label htmlFor={htmlFor} className="block text-sm font-medium">
         {label}
       </label>
       {children}
@@ -24,7 +24,7 @@ export function Field({
 
 export function FileInfo({ file, extra }: { file: File; extra?: string }) {
   return (
-    <p className="text-sm text-muted-foreground">
+    <p className="text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
       <span className="font-medium text-foreground">{file.name}</span> {extra}
     </p>
   );

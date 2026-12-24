@@ -24,7 +24,7 @@ export function DropZone({ accept, label, hint, onFile }: Props) {
         const f = e.dataTransfer.files[0];
         if (f) onFile(f);
       }}
-      className={`flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-8 text-center transition-colors ${over ? 'border-ring bg-muted' : 'border-border'}`}
+      className={`flex min-w-0 flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors motion-reduce:transition-none sm:p-8 ${over ? 'border-ring bg-muted' : 'border-border'}`}
     >
       <UploadIcon className="size-8 text-muted-foreground" aria-hidden="true" />
       <p className="font-medium">{label}</p>
@@ -32,7 +32,7 @@ export function DropZone({ accept, label, hint, onFile }: Props) {
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className="rounded-md border bg-background px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="min-h-11 max-w-full rounded-md border bg-background px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         Choose a file
       </button>

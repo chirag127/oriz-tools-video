@@ -5,8 +5,8 @@ import { BASE, TOOLS } from './registry.ts';
 export default function Hub() {
   return (
     <Frame currentPath={BASE}>
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Video tools</h1>
-      <p className="mt-2 text-lg text-muted-foreground">
+      <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">Video tools</h1>
+      <p className="mt-2 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
         Free video tools that run in your browser. Your files stay on your device.
       </p>
       <div className="mt-6">

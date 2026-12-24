@@ -41,13 +41,13 @@ export default function ScreenRecorder() {
 
   const start = async () => {
     setError('');
+    let acquired: MediaStream | null = null;
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: fps }, audio });
+      acquired = stream;
+      streamRef.current = stream;
       const mime = pickMimeType(m => MediaRecorder.isTypeSupported(m));
-      if (!mime) {
-        for (const t of stream.getTracks()) t.stop();
-        throw new Error('This browser cannot record video.');
-      }
+      if (!mime) throw new Error('This browser cannot record video.');
       const rec = new MediaRecorder(stream, { mimeType: mime });
       const chunks: Blob[] = [];
       rec.ondataavailable = e => {
@@ -66,13 +66,20 @@ export default function ScreenRecorder() {
       stream.getVideoTracks()[0]?.addEventListener('ended', () => {
         if (rec.state !== 'inactive') rec.stop();
       });
-      streamRef.current = stream;
       recRef.current = rec;
       setResult(null);
       setElapsed(0);
       rec.start(1000);
       setRecording(true);
     } catch (e) {
+      if (recRef.current) {
+        recRef.current.ondataavailable = null;
+        recRef.current.onstop = null;
+      }
+      for (const t of acquired?.getTracks() ?? []) t.stop();
+      recRef.current = null;
+      streamRef.current = null;
+      setRecording(false);
       const denied = e instanceof DOMException && e.name === 'NotAllowedError';
       setError(denied ? 'Screen sharing was cancelled or blocked.' : e instanceof Error ? e.message : String(e));
     }

@@ -48,7 +48,7 @@ export default function ToGif() {
               setFile(f);
             }}
           />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2">
             <Field label="Start" htmlFor="gstart">
               <Input id="gstart" value={start} onChange={e => setStart(e.target.value)} />
             </Field>

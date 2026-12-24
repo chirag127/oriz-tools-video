@@ -5,7 +5,7 @@ import { getTool } from '../registry.ts';
 import { ToolPage } from './ToolPage.tsx';
 
 // The site must use the shared kit shell: kit header (with search), kit sidebar with the video tools,
-// kit link cards and the kit footer (AGPL-3.0-or-later, "Cookies").
+// kit link cards and the kit footer (MIT, "Cookies").
 function check(html: string) {
   const header = html.match(/<header[^>]*data-oriz-header[^]*?<\/header>/)?.[0] ?? '';
   expect(header, 'kit header').not.toBe('');
@@ -21,10 +21,10 @@ function check(html: string) {
   }
 
   const footer = html.match(/<footer[^]*?<\/footer>/)?.[0] ?? '';
-  expect(footer).toContain('AGPL-3.0-or-later');
+  expect(footer).toContain('MIT');
   expect(footer).toContain('>Cookies<');
   expect(html).not.toContain('Cookie policy');
-  expect(html).not.toMatch(/\bMIT\b/);
+  expect(html).not.toMatch(/\bAGPL\b/);
 }
 
 describe('kit shell', () => {

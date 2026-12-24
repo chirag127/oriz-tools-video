@@ -64,7 +64,7 @@ export default function Trim() {
             }}
           />
           {url && <video ref={videoRef} src={url} controls className="max-h-64 w-full rounded-md bg-black" />}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2">
             <Field label="Start" htmlFor="start" hint="For example 0:15">
               <Input id="start" value={start} onChange={e => setStart(e.target.value)} inputMode="decimal" />
               <Button type="button" size="sm" variant="outline" onClick={useNow(setStart)}>
