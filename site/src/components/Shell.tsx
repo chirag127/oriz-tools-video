@@ -4,10 +4,11 @@ import {
   type OrizHeaderProps,
   OrizPageFrame,
   type SidebarProps,
-} from '@chirag127/oriz-shell/react';
+} from '@chirag127/oriz-react';
 import { ImageIcon, Minimize2Icon, MonitorIcon, MusicIcon, RefreshCwIcon, ScissorsIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { BASE, TOOLS, type ToolMeta, toolPath } from '../registry.ts';
+import { orizFooter } from '@chirag127/oriz-brand';
 
 // The kit shell (header with search, sidebar, link cards, footer) for every page of this site.
 const NAME = 'Oriz Video Tools';
@@ -49,6 +50,7 @@ export const sidebar: SidebarProps = {
 };
 
 export const footer: FooterProps = {
+  ...orizFooter,
   name: NAME,
   blurb: 'Free video tools that run in your browser. Your files stay on your device.',
   sectionTitle: 'Video tools',

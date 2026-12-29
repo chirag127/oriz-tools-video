@@ -1,4 +1,4 @@
-import { Button, Progress } from '@chirag127/oriz-shell';
+import { Button, Progress } from '@chirag127/oriz-ui';
 import { DownloadIcon } from 'lucide-react';
 import { formatBytes } from '../lib/format.ts';
 import type { JobState } from './useJob.ts';

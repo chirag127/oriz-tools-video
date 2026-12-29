@@ -2,7 +2,7 @@
 // Each shell holds real text for search engines. React replaces it on load.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { shellClasses, themeInitScript } from '@chirag127/oriz-shell/react';
+import { shellClasses, themeInitScript } from '@chirag127/oriz-react';
 import { BASE, ORIGIN, TOOLS, toolPath } from '../src/registry.ts';
 import type { ToolMeta } from '../src/registry.ts';
 

@@ -1,12 +1,12 @@
-import { Badge } from '@chirag127/oriz-shell';
-import { OrizCardGrid } from '@chirag127/oriz-shell/react';
+import { Badge } from '@chirag127/oriz-ui';
+import { OrizCardGrid } from '@chirag127/oriz-react';
 import { ShieldCheckIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { BASE, getTool, toolPath } from '../registry.ts';
 import type { ToolMeta } from '../registry.ts';
 import { Frame, toolCard } from './Shell.tsx';
 
-// React version of the oriz-shell ToolPage layout inside the kit page frame: H1 and tagline, input and output
+// React tool layout inside the kit page frame: H1 and tagline, input and output
 // columns, privacy note, how-to steps, FAQ and related tools. Copy comes from the registry.
 interface Props {
   meta: ToolMeta;

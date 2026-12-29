@@ -1,4 +1,4 @@
-import { OrizCardGrid } from '@chirag127/oriz-shell/react';
+import { OrizCardGrid } from '@chirag127/oriz-react';
 import { Frame, toolCard } from './components/Shell.tsx';
 import { BASE, TOOLS } from './registry.ts';
 

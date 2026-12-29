@@ -1,4 +1,4 @@
-import { Button, NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell';
+import { Button, NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui';
 import { DownloadIcon, SquareIcon, VideoIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Field } from '../components/Field.tsx';

@@ -1,4 +1,4 @@
-import { Button, Input, NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell';
+import { Button, Input, NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui';
 import { useEffect, useState } from 'react';
 import { DropZone } from '../components/DropZone.tsx';
 import { Field, FileInfo } from '../components/Field.tsx';
