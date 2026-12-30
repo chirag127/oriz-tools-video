@@ -1,0 +1,10 @@
+The video processing tools download @ffmpeg/core 0.12.10 directly from jsDelivr at runtime. The Oriz site does not contain the core JavaScript or WebAssembly binary. The screen recorder does not use this engine.
+
+The published package identifies the core as GPL-2.0-or-later:
+https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/package.json
+The GPL version 2 text is provided in ffmpeg-core-GPL-2.0.txt. The independent @ffmpeg/ffmpeg and @ffmpeg/util JavaScript wrappers are MIT licensed; see ffmpeg-wasm-wrapper-util-LICENSE.txt.
+
+Upstream identifies release v12.15 as @ffmpeg/core 0.12.10, at commit 71aa99d37c02a7b4c435275ca9ef50e612f6efa1:
+https://github.com/ffmpegwasm/ffmpeg.wasm/releases/tag/v12.15
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/71aa99d37c02a7b4c435275ca9ef50e612f6efa1
+The release build configuration and scripts are available there. Some third-party sources used by that configuration are named by branch rather than immutable commit; this link alone is not a verified complete corresponding-source bundle for the downloaded binaries.

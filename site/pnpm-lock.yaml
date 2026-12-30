@@ -8,7 +8,7 @@ overrides:
   '@chirag127/oriz-brand': file:vendor/chirag127-oriz-brand-0.1.0.tgz
   '@chirag127/oriz-theme': file:vendor/chirag127-oriz-theme-0.1.0.tgz
   '@chirag127/oriz-react': file:vendor/chirag127-oriz-react-0.1.0-readiness-video-20261229-bc9d.tgz
-  '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0.tgz
+  '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0-light-default.tgz
   '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
   '@chirag127/oriz-search': file:vendor/chirag127-oriz-search-0.1.0-readiness-video-20261229-bc9d.tgz
   '@chirag127/oriz-ui': file:vendor/chirag127-oriz-ui-0.1.0.tgz
@@ -244,8 +244,8 @@ packages:
     resolution: {integrity: sha512-k1klqIMk7nuv1yO7abz17nqHtWjWBQ3a6GDyvlkXJaPyshCOkCAPcu8m8b3pv7s3JHgvOYI0xWBw+r7v265+tw==, tarball: file:vendor/chirag127-oriz-brand-0.1.0.tgz}
     version: 0.1.0
 
-  '@chirag127/oriz-browser@file:vendor/chirag127-oriz-browser-0.1.0.tgz':
-    resolution: {integrity: sha512-Y2FMhhAIqqweZrQ5OFF2pyL1N+FDI0/GKXtM6nEBuMbAyxvLw2LHrXw+spAbstft/WTmnsd3X+0ahcAFrBtLkg==, tarball: file:vendor/chirag127-oriz-browser-0.1.0.tgz}
+  '@chirag127/oriz-browser@file:vendor/chirag127-oriz-browser-0.1.0-light-default.tgz':
+    resolution: {integrity: sha512-UhyrxwTqODEnRDm052k8MEySSK7mMIcOYm98XRPI4KOa2bYtpvouy1gwUCeAWbBgWvC5X9KCjunFaXwiX4d5lg==, tarball: file:vendor/chirag127-oriz-browser-0.1.0-light-default.tgz}
     version: 0.1.0
 
   '@chirag127/oriz-core@file:vendor/chirag127-oriz-core-0.1.0.tgz':
@@ -2625,13 +2625,13 @@ snapshots:
     dependencies:
       '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
 
-  '@chirag127/oriz-browser@file:vendor/chirag127-oriz-browser-0.1.0.tgz': {}
+  '@chirag127/oriz-browser@file:vendor/chirag127-oriz-browser-0.1.0-light-default.tgz': {}
 
   '@chirag127/oriz-core@file:vendor/chirag127-oriz-core-0.1.0.tgz': {}
 
   '@chirag127/oriz-react@file:vendor/chirag127-oriz-react-0.1.0-readiness-video-20261229-bc9d.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.90.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0.tgz
+      '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0-light-default.tgz
       '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
       '@chirag127/oriz-search': file:vendor/chirag127-oriz-search-0.1.0-readiness-video-20261229-bc9d.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(lucide-react@1.90.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react: 1.90.0(@types/react@19.3.3)(react@19.3.1)

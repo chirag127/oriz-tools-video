@@ -55,7 +55,7 @@ export function ToolPage({ meta, input, output, children, currentPath }: Props) 
 
       <p data-oriz-privacy className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
         <ShieldCheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        Your files stay on your device. Nothing is uploaded.
+        Your files stay on your device. Nothing is uploaded. {meta.slug !== 'screen-recorder' && 'The video processing engine is downloaded from a public CDN when needed.'}
       </p>
 
       <section aria-labelledby="how-to" className="mt-12 space-y-4">

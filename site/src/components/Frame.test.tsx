@@ -2,6 +2,12 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import Hub from '../Hub.tsx';
 import { getTool } from '../registry.ts';
+import Compress from '../tools/Compress.tsx';
+import Convert from '../tools/Convert.tsx';
+import ExtractAudio from '../tools/ExtractAudio.tsx';
+import ScreenRecorder from '../tools/ScreenRecorder.tsx';
+import ToGif from '../tools/ToGif.tsx';
+import Trim from '../tools/Trim.tsx';
 import { ToolPage } from './ToolPage.tsx';
 
 // The site must use the shared kit shell: kit header (with search), kit sidebar with the video tools,
@@ -41,5 +47,18 @@ describe('kit shell', () => {
     check(html);
     expect(html).toMatch(/<a href="\/tools\/video\/trim\/" aria-current="page"/);
     expect(html).toContain('data-oriz-card-description');
+  });
+
+  it.each([
+    ['compress', Compress],
+    ['trim', Trim],
+    ['convert', Convert],
+    ['to-gif', ToGif],
+    ['extract-audio', ExtractAudio],
+    ['screen-recorder', ScreenRecorder],
+  ])('%s uses the kit shell and marks its own sidebar link', (slug, Page) => {
+    const html = renderToString(<Page />);
+    check(html);
+    expect(html).toContain(`href="/tools/video/${slug}/" aria-current="page"`);
   });
 });

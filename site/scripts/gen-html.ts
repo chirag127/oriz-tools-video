@@ -33,8 +33,7 @@ function page(opts: {
     <meta property="og:description" content="${esc(opts.description)}" />
     <meta property="og:url" content="${esc(opts.canonical)}" />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f5f0" />
     <script>${themeInitScript}</script>
 ${ld}
   </head>
@@ -51,7 +50,7 @@ ${opts.body}
 function toolBody(t: ToolMeta) {
   const steps = t.steps.map(s => `<li><strong>${esc(s.title)}.</strong> ${esc(s.text)}</li>`).join('');
   const faqs = t.faqs.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
-  return `<main><h1>${esc(t.name)}</h1><p>${esc(t.tagline)}</p><p>Runs fully in your browser. Your files never leave your device.</p><h2>How to use ${esc(t.name)}</h2><ol>${steps}</ol><h2>Frequently asked questions</h2>${faqs}</main>`;
+  return `<main><h1>${esc(t.name)}</h1><p>${esc(t.tagline)}</p><p>Runs fully in your browser. Your files never leave your device.${t.slug === 'screen-recorder' ? '' : ' The video processing engine is downloaded from a public CDN when needed.'}</p><h2>How to use ${esc(t.name)}</h2><ol>${steps}</ol><h2>Frequently asked questions</h2>${faqs}</main>`;
 }
 
 function write(relPath: string, content: string) {
@@ -124,7 +123,7 @@ write(
       },
     ],
     tool: '',
-    body: `<main><h1>Video tools</h1><p>Free video tools that run in your browser.</p><ul>${hubList}</ul></main>`,
+    body: `<main><h1>Video tools</h1><p>Free video tools that run in your browser. Video processing tools download their engine from a public CDN when needed.</p><ul>${hubList}</ul></main>`, 
   }),
 );
 
